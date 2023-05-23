@@ -16,7 +16,7 @@ while True:
     p = getPrime(512)
     q = getPrime(512)
     n = p*q
-    e = 65535
+    e = 3
     phi = (p-1)*(q-1)
     try:
         d = pow(e, -1, phi)
