@@ -1,3 +1,7 @@
-ctfd: []
+ctfd:
+  - task1
+  - task2
 
-ports: {}
+ports:
+  task2:
+    - 2000
