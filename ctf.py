@@ -260,7 +260,9 @@ def docker_compose():
     file = [str(compose_yml_filename())]
 
     ensure_docker_is_running()
-    return DockerCompose(file=file, project_name=project_name)
+    docker_compose_obj = DockerCompose(file=file, project_name=project_name)
+    docker_compose_obj._parent_cmd = ['docker', 'compose']
+    return docker_compose_obj
 
 
 def dockerfile_has_public_target(dockerfile):
