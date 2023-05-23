@@ -13,9 +13,9 @@ compose:
       # This command is required to set important mariadb defaults
       command: [mysqld, --character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --wait_timeout=28800, --log-warnings=1]
       environment:
-        - MYSQL_ROOT_PASSWORD=Bax7SGsF7k3LCSOApcb0REulnqGrXPRM
-        - MYSQL_USER=2WRhR6TYT2cwfm5z4YrXTvR5hRMkoOmn
-        - MYSQL_PASSWORD=2TZ36yZwpeQGKc4Cg5GzMoDEsyzkAtgk
+        - MYSQL_ROOT_PASSWORD=LFSnYfe4oHXpKbNL80r7gRUEMwO2qg4O
+        - MYSQL_USER=W9oLsflDZsfhYIxIYp2WfxvMijF4pwGk
+        - MYSQL_PASSWORD=D8w3QG4to72Rgchssy9d1At8GMkz6Onw
         - MYSQL_DATABASE=ctfd
       volumes:
         - /var/log
