@@ -1,7 +1,3 @@
-ctfd:
-  - task1
-  - task2
-
 ports:
   task2:
     - 2000

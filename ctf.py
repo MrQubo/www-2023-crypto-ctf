@@ -104,6 +104,10 @@ def get_config():
 def get_tasks_config():
     return read_yml(source_dir / 'tasks/tasks.yml')
 
+@functools.cache
+def get_list_of_tasks_with_services():
+    return list(get_tasks_config()['ports'].keys())
+
 def get_task_dir(task):
     return source_dir / 'tasks' / task
 
@@ -396,7 +400,7 @@ def services_up(services, **kwargs):
     _services_up_common(services, **kwargs)
 
 def services_up_ctfd_and_tasks(**kwargs):
-    services = get_tasks_config()['ctfd']
+    services = get_list_of_tasks_with_services()
     if production:
         services += ['nginx']
     else:
