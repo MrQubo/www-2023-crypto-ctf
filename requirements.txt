@@ -1,0 +1,5 @@
+attrs==23.1.0
+click==8.1.3
+docker-composer==2.17.4
+loguru==0.7.0
+PyYAML==6.0
