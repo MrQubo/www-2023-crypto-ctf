@@ -1,3 +1,5 @@
 ports:
   task2:
     - 2000
+  task3:
+    - 2001

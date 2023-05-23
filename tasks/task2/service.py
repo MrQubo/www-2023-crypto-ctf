@@ -7,7 +7,6 @@ from Crypto.Util.number import getPrime, bytes_to_long
 
 assert FLAG.startswith('CRY{')
 assert FLAG.endswith('}')
-assert len(FLAG) < 64
 
 flag_dec = bytes_to_long(FLAG.encode())
 

@@ -1,0 +1,6 @@
+compose:
+  ports:
+    - 2000
+  service:
+    restart: always
+    build: ./

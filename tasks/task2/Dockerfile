@@ -17,4 +17,4 @@ COPY	secret.py service.py /app/
 
 
 WORKDIR	/app/
-CMD	socat tcp-listen:2000,fork,reuseaddr exec:'python3 ./service.py'
+CMD	socat tcp-listen:2000,fork,reuseaddr exec:'python3 ./service.py',stderr
