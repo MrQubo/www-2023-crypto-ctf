@@ -1,6 +1,6 @@
 [submodule "nsjail"]
 	path = nsjail
 	url = git@github.com:google/nsjail.git
-[submodule "www-2023-crypto-CTFd"]
+[submodule "CTFd"]
 	path = CTFd
-	url = git@github.com:MrQubo/www-2023-crypto-CTFd.git
+	url = git@github.com:MrQubo/www-2023-crypto-CTFd
