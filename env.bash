@@ -37,6 +37,9 @@ main || return 1
 [[ -r "$SOURCE_DIR"/venv/bin/activate ]] || return 1
 [[ -r "$SOURCE_DIR"/venv/bin/ctf-complete.bash ]] || return 1
 
+declare -x DOCKER_BUILDKIT=1
+declare -x COMPOSE_DOCKER_CLI_BUILD=1
+
 echo >&2 "Activating python's venv..."
 . "$SOURCE_DIR"/venv/bin/activate || return 1
 
