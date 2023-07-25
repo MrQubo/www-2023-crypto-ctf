@@ -27,9 +27,9 @@ compose:
       # This command is required to set important mariadb defaults
       command: [mysqld, --character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --wait_timeout=28800, --log-warnings=1]
       environment:
-        - MYSQL_ROOT_PASSWORD=Z6jwHShYCOT63a9X6SGDajKV0yDu5jeo
-        - MYSQL_USER=5Lg5haKRbPXF2IMxjaPIBgjtabWTD4Ei
-        - MYSQL_PASSWORD=lhSBlMdf2K6QNM7jspXjo4Gazj41n5Cc
+        - MYSQL_ROOT_PASSWORD=kne7nl11dTvoasE0ngZeVzNCqVYMlnch
+        - MYSQL_USER=9P3q6RxRUJ974nZDsdewLqZcZu2lqtlH
+        - MYSQL_PASSWORD=Q6P7cGqZLfdmhLqidDQxXWrKkLbksdNn
         - MYSQL_DATABASE=ctfd
       volumes:
         - ./docker-volumes/ctfd-db/logs:/var/log
@@ -58,7 +58,7 @@ compose:
         - ctfd-cache
       user: root
       environment:
-        - DATABASE_URL=mysql+pymysql://m905K5f9VIT3jkr3oGKzipaFpDFBhz3Y:UsSXnEtsfDUigQ2CdmYtA9fN6uzlRlc9@ctfd-db:3306/ctfd
+        - DATABASE_URL=mysql+pymysql://9P3q6RxRUJ974nZDsdewLqZcZu2lqtlH:Q6P7cGqZLfdmhLqidDQxXWrKkLbksdNn@ctfd-db:3306/ctfd
         - REDIS_URL=redis://ctfd-cache:6379
         - WORKERS=1
         - UPLOAD_FOLDER=/var/uploads

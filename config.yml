@@ -44,7 +44,7 @@ compose:
         - ctfd-cache
       user: root
       environment:
-        - DATABASE_URL=mysql+pymysql://2WRhR6TYT2cwfm5z4YrXTvR5hRMkoOmn:2TZ36yZwpeQGKc4Cg5GzMoDEsyzkAtgk@ctfd-db:3306/ctfd
+        - DATABASE_URL=mysql+pymysql://W9oLsflDZsfhYIxIYp2WfxvMijF4pwGk:D8w3QG4to72Rgchssy9d1At8GMkz6Onw@ctfd-db:3306/ctfd
         - REDIS_URL=redis://ctfd-cache:6379
         - WORKERS=1
         - UPLOAD_FOLDER=/var/uploads
