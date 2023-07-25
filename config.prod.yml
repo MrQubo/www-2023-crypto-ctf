@@ -27,9 +27,9 @@ compose:
       # This command is required to set important mariadb defaults
       command: [mysqld, --character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --wait_timeout=28800, --log-warnings=1]
       environment:
-        - MYSQL_ROOT_PASSWORD=4U5jh3xa89qlnu1YRTLWkppiD8OVJoIZ
-        - MYSQL_USER=m905K5f9VIT3jkr3oGKzipaFpDFBhz3Y
-        - MYSQL_PASSWORD=UsSXnEtsfDUigQ2CdmYtA9fN6uzlRlc9
+        - MYSQL_ROOT_PASSWORD=Z6jwHShYCOT63a9X6SGDajKV0yDu5jeo
+        - MYSQL_USER=5Lg5haKRbPXF2IMxjaPIBgjtabWTD4Ei
+        - MYSQL_PASSWORD=lhSBlMdf2K6QNM7jspXjo4Gazj41n5Cc
         - MYSQL_DATABASE=ctfd
       volumes:
         - ./docker-volumes/ctfd-db/logs:/var/log
