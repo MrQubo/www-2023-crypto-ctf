@@ -353,7 +353,7 @@ def _services_up_common(services):
     docker_compose().up(
         detach=True,
         build=True,
-        always_recreate_deps=True,
+        always_recreate_deps=False,
     ).call(*services)
 
     # Docker opens ports automatically. :O

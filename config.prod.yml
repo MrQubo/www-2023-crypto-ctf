@@ -50,12 +50,22 @@ compose:
       networks:
         - ctfd-cache
 
+    ctfd-db-cache-wait:
+      image: jwilder/dockerize
+      depends_on:
+        - ctfd-db
+        - ctfd-cache
+      networks:
+        - ctfd-db
+        - ctfd-cache
+      command: dockerize -wait tcp://ctfd-db:3306 -wait tcp://ctfd-cache:6379 -timeout 60s
+
     ctfd:
       restart: always
       build: ./CTFd
       depends_on:
-        - ctfd-db
-        - ctfd-cache
+        ctfd-db-cache-wait:
+          condition: service_completed_successfully
       user: root
       environment:
         - DATABASE_URL=mysql+pymysql://9P3q6RxRUJ974nZDsdewLqZcZu2lqtlH:Q6P7cGqZLfdmhLqidDQxXWrKkLbksdNn@ctfd-db:3306/ctfd
