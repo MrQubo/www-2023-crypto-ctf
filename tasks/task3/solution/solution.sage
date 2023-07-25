@@ -6,7 +6,7 @@ from pwn import *
 context.encoding = 'utf8'
 
 
-io = remote('3.120.130.198', int(2001))
+io = remote('52.59.215.66', int(2001))
 
 io.recvuntil('n = ')
 n = int(io.recvlineS(), 10)

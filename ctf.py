@@ -274,32 +274,36 @@ def dockerfile_has_public_target(dockerfile):
 
     return bool(re.search(r'(A|a)(S|s)\s+public(\s|\n|$)', dockerfile))
 
-def tar_filter(tarinfo):
-    tarinfo.uid = tarinfo.gid = 0
-    tarinfo.uname = tarinfo.gname = ''
-    return tarinfo
+# Use this for ar.add with tarfile. Not needed with zipfile.
+#  def tar_filter(tarinfo):
+#      tarinfo.uid = tarinfo.gid = 0
+#      tarinfo.uname = tarinfo.gname = ''
+#      return tarinfo
 
 def make_task_public(task):
     from shutil import rmtree
     from subprocess import check_call, CalledProcessError
-    import tarfile
+    #  import tarfile
+    import zipfile
 
     task_dir = get_task_dir(task)
     public_dir = task_dir / 'public'
-    output_archive = task_dir / f'.generated/{task}.tar.gz'
+    output_archive = task_dir / f'.generated/{task}.zip'
     dockerfile = task_dir / 'Dockerfile'
 
     if output_archive.exists():
-        output_archive.rename(output_archive.with_name(f'{task}.tar.gz.backup'))
+        output_archive.rename(output_archive.with_name(f'{task}.zip.backup'))
 
     ensure_path_parents(output_archive)
-    ar = tarfile.open(output_archive, 'x:gz')
+    #  ar = tarfile.open(output_archive, 'x:gz')
+    ar = zipfile.ZipFile(output_archive, 'x')
     empty = True
     def ar_add_dir(path):
         nonlocal empty
         for file in path.iterdir():
             empty = False
-            ar.add(file.resolve(), f'{task}/{file.name}', filter=tar_filter)
+            #  ar.add(file.resolve(), f'{task}/{file.name}', filter=tar_filter)
+            ar.write(file.resolve(), f'{task}/{file.name}')
     if public_dir.exists():
         ar_add_dir(public_dir)
     if dockerfile.exists() and dockerfile_has_public_target(dockerfile.read_text()):
@@ -316,10 +320,10 @@ def make_task_public(task):
         ])
         # Seems like docker isn't creating an image (probably because of
         # --output).
-        #  try:
-        #      check_call(['docker', 'rmi', tag])
-        #  except CalledProcessError as e:
-        #      raise RuntimeError(f"Couldn't remove docker image '{tag}'.") from e
+        try:
+            check_call(['docker', 'rmi', tag])
+        except CalledProcessError as e:
+            raise RuntimeError(f"Couldn't remove docker image '{tag}'.") from e
 
         ar_add_dir(dest)
 
@@ -538,8 +542,7 @@ def make_public_task_cb(ctx, param, value):
 
 @cli.command()
 @click.argument('task', required=False, callback=make_public_task_cb)
-@click.pass_context
-def make_public(ctx, *, task):
+def make_public(*, task):
     make_task_public(task)
 
 @cli.command(
