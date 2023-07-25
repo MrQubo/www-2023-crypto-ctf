@@ -55,7 +55,7 @@ compose:
         - REVERSE_PROXY=true
       volumes:
         - ./CTFd:/opt/CTFd:ro
-        - /var/log/CTFd
+        - /var/log
         - /var/uploads
       ports:
         - 127.0.0.1:8000:8000
@@ -68,7 +68,6 @@ compose:
 
 
   networks:
-    default:
     ctfd-db:
       internal: true
     ctfd-cache:
