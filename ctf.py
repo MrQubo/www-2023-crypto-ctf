@@ -568,3 +568,9 @@ if __name__ == '__main__':
         pass
 
     cli()
+
+
+# TODO: prune should also remove .generated directories.
+# TODO: Add "clean" subcommand which would gc docker and remove .generated
+# directories. But keep images, containers and volumes (maybe also a flag for
+# cleaning images).
